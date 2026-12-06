@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-tool="calendar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Calendar</title>
+  <link rel="icon" type="image/svg+xml" href="/calendar-icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Calendar</h1>
+      <div id="freshness">connecting…</div>
+    </div>
+    <div class="view-switch" role="group" aria-label="Calendar view">
+      <button data-view="three" aria-pressed="true">3 days</button>
+      <button data-view="week" aria-pressed="false">Week</button>
+      <button data-view="month" aria-pressed="false">Month</button>
+    </div>
+  </header>
+  <nav class="period-nav" aria-label="Calendar dates">
+    <h2 id="period-label" aria-live="polite"></h2>
+    <div>
+      <button id="previous-period" aria-label="Previous period" disabled>‹</button>
+      <button id="current-period" disabled>Today</button>
+      <button id="next-period" aria-label="Next period" disabled>›</button>
+    </div>
+  </nav>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div id="calendar" aria-live="polite"></div>
+</main>
+<dialog id="day-detail" aria-labelledby="detail-title"><form method="dialog"><button aria-label="Close">×</button></form><div id="day-detail-content"></div></dialog>
+</body>
+</html>
